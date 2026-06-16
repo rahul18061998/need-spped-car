@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Highway Rider — Bike Race Game</title>
+<meta name="description" content="A fast-paced 2D bike racing game. Dodge traffic, collect coins, and survive as long as you can!" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="game-container">
+
+  <div id="hud">
+    <div class="hud-item">
+      <span class="hud-label">SCORE</span>
+      <span id="score">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">SPEED</span>
+      <span id="speed">0</span><span class="hud-unit">km/h</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">COINS</span>
+      <span id="coins">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">BEST</span>
+      <span id="best">0</span>
+    </div>
+  </div>
+
+  <canvas id="game" width="400" height="700"></canvas>
+
+  <button id="left-btn" class="control-btn control-left hidden" aria-label="Move left">◀</button>
+  <button id="right-btn" class="control-btn control-right hidden" aria-label="Move right">▶</button>
+
+  <button id="pause-btn" class="pause-btn hidden">II</button>
+
+  <div id="start-screen" class="overlay">
+    <h1 class="game-title">HIGHWAY<br><span>RIDER</span></h1>
+    <p class="tagline">Dodge. Drift. Survive.</p>
+    <button id="start-btn" class="btn">START RACE</button>
+    <div class="controls">
+      <p><strong>CONTROLS</strong></p>
+      <p>◀ ▶ On-screen buttons</p>
+      <p>Or ← → Arrow keys / A / D</p>
+    </div>
+  </div>
+
+  <div id="game-over-screen" class="overlay hidden">
+    <h2 class="game-over-title">CRASH!</h2>
+    <div class="final-stats">
+      <div class="stat-row"><span>Final Score</span><span id="final-score">0</span></div>
+      <div class="stat-row"><span>Coins Collected</span><span id="final-coins">0</span></div>
+      <div class="stat-row"><span>Top Speed</span><span id="final-speed">0</span> km/h</div>
+      <div class="stat-row best"><span>Best Score</span><span id="final-best">0</span></div>
+    </div>
+    <button id="restart-btn" class="btn">RACE AGAIN</button>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <h2 class="game-over-title">PAUSED</h2>
+    <button id="resume-btn" class="btn">RESUME</button>
+  </div>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
